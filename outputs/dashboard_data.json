@@ -1,0 +1,2146 @@
+{
+ "medicines": [
+  {
+   "name": "Amoxicillin",
+   "bnf_code": "0501013B0",
+   "history": [
+    {
+     "month": "2021-10",
+     "items": 763395
+    },
+    {
+     "month": "2021-11",
+     "items": 775222
+    },
+    {
+     "month": "2021-12",
+     "items": 791324
+    },
+    {
+     "month": "2022-01",
+     "items": 562243
+    },
+    {
+     "month": "2022-02",
+     "items": 498074
+    },
+    {
+     "month": "2022-03",
+     "items": 639434
+    },
+    {
+     "month": "2022-04",
+     "items": 575069
+    },
+    {
+     "month": "2022-05",
+     "items": 548134
+    },
+    {
+     "month": "2022-06",
+     "items": 533938
+    },
+    {
+     "month": "2022-07",
+     "items": 527410
+    },
+    {
+     "month": "2022-08",
+     "items": 419878
+    },
+    {
+     "month": "2022-09",
+     "items": 489472
+    },
+    {
+     "month": "2022-10",
+     "items": 733849
+    },
+    {
+     "month": "2022-11",
+     "items": 867541
+    },
+    {
+     "month": "2022-12",
+     "items": 1529041
+    },
+    {
+     "month": "2023-01",
+     "items": 1008875
+    },
+    {
+     "month": "2023-02",
+     "items": 810838
+    },
+    {
+     "month": "2023-03",
+     "items": 833443
+    },
+    {
+     "month": "2023-04",
+     "items": 601026
+    },
+    {
+     "month": "2023-05",
+     "items": 596451
+    },
+    {
+     "month": "2023-06",
+     "items": 510845
+    },
+    {
+     "month": "2023-07",
+     "items": 491980
+    },
+    {
+     "month": "2023-08",
+     "items": 476522
+    },
+    {
+     "month": "2023-09",
+     "items": 477069
+    },
+    {
+     "month": "2023-10",
+     "items": 699324
+    },
+    {
+     "month": "2023-11",
+     "items": 853645
+    },
+    {
+     "month": "2023-12",
+     "items": 985747
+    },
+    {
+     "month": "2024-01",
+     "items": 973735
+    },
+    {
+     "month": "2024-02",
+     "items": 833304
+    },
+    {
+     "month": "2024-03",
+     "items": 812862
+    },
+    {
+     "month": "2024-04",
+     "items": 724474
+    },
+    {
+     "month": "2024-05",
+     "items": 647617
+    },
+    {
+     "month": "2024-06",
+     "items": 530094
+    },
+    {
+     "month": "2024-07",
+     "items": 531243
+    },
+    {
+     "month": "2024-08",
+     "items": 387772
+    },
+    {
+     "month": "2024-09",
+     "items": 458167
+    },
+    {
+     "month": "2024-10",
+     "items": 677010
+    },
+    {
+     "month": "2024-11",
+     "items": 759563
+    },
+    {
+     "month": "2024-12",
+     "items": 960132
+    },
+    {
+     "month": "2025-01",
+     "items": 822090
+    },
+    {
+     "month": "2025-02",
+     "items": 658729
+    },
+    {
+     "month": "2025-03",
+     "items": 614173
+    },
+    {
+     "month": "2025-04",
+     "items": 534054
+    },
+    {
+     "month": "2025-05",
+     "items": 453440
+    },
+    {
+     "month": "2025-06",
+     "items": 404771
+    },
+    {
+     "month": "2025-07",
+     "items": 370700
+    },
+    {
+     "month": "2025-08",
+     "items": 321935
+    },
+    {
+     "month": "2025-09",
+     "items": 423863
+    },
+    {
+     "month": "2025-10",
+     "items": 605437
+    },
+    {
+     "month": "2025-11",
+     "items": 625443
+    },
+    {
+     "month": "2025-12",
+     "items": 852962
+    },
+    {
+     "month": "2026-01",
+     "items": 711204
+    },
+    {
+     "month": "2026-02",
+     "items": 590341
+    },
+    {
+     "month": "2026-03",
+     "items": 588991
+    },
+    {
+     "month": "2026-04",
+     "items": 488771
+    },
+    {
+     "month": "2026-05",
+     "items": 439259
+    },
+    {
+     "month": "2026-06",
+     "items": 407590
+    },
+    {
+     "month": "2026-07",
+     "items": 366655
+    },
+    {
+     "month": "2026-08",
+     "items": 305842
+    },
+    {
+     "month": "2026-09",
+     "items": 432505
+    }
+   ],
+   "cost_last_12m": 6988807,
+   "cost_yoy_pct": -20.0,
+   "items_last_12m": 6415000,
+   "yoy_growth_pct": -8.4,
+   "seasonal_index": {
+    "1": 1.377,
+    "2": 1.143,
+    "3": 1.107,
+    "4": 0.959,
+    "5": 0.846,
+    "6": 0.737,
+    "7": 0.697,
+    "8": 0.558,
+    "9": 0.722,
+    "10": 1.088,
+    "11": 1.229,
+    "12": 1.537
+   },
+   "peak_month": 12,
+   "p90_last_36m": 853304,
+   "forecast": [
+    {
+     "month": "2026-10",
+     "forecast": 628836,
+     "lower": 524008,
+     "upper": 733664,
+     "flags": [
+      "Surge"
+     ]
+    },
+    {
+     "month": "2026-11",
+     "forecast": 697650,
+     "lower": 592822,
+     "upper": 802479,
+     "flags": []
+    },
+    {
+     "month": "2026-12",
+     "forecast": 919636,
+     "lower": 814807,
+     "upper": 1024464,
+     "flags": [
+      "High demand",
+      "Surge"
+     ]
+    },
+    {
+     "month": "2027-01",
+     "forecast": 719564,
+     "lower": 614736,
+     "upper": 824392,
+     "flags": []
+    },
+    {
+     "month": "2027-02",
+     "forecast": 599982,
+     "lower": 495154,
+     "upper": 704810,
+     "flags": []
+    },
+    {
+     "month": "2027-03",
+     "forecast": 612405,
+     "lower": 507577,
+     "upper": 717234,
+     "flags": []
+    }
+   ],
+   "evaluation": {
+    "medicine": "Amoxicillin",
+    "holt_winters_mape": 7.82,
+    "seasonal_naive_mape": 8.24,
+    "selected_model": "Holt-Winters"
+   },
+   "regions": [
+    {
+     "region": "Midlands",
+     "items": 1225643,
+     "share_pct": 19.6
+    },
+    {
+     "region": "London",
+     "items": 1014574,
+     "share_pct": 16.2
+    },
+    {
+     "region": "North East and Yorkshire",
+     "items": 983787,
+     "share_pct": 15.7
+    },
+    {
+     "region": "South East",
+     "items": 923774,
+     "share_pct": 14.8
+    },
+    {
+     "region": "North West",
+     "items": 874775,
+     "share_pct": 14.0
+    },
+    {
+     "region": "East of England",
+     "items": 769115,
+     "share_pct": 12.3
+    },
+    {
+     "region": "South West",
+     "items": 463285,
+     "share_pct": 7.4
+    }
+   ]
+  },
+  {
+   "name": "Doxycycline",
+   "bnf_code": "0501030I0,0501030Z0",
+   "history": [
+    {
+     "month": "2021-10",
+     "items": 305812
+    },
+    {
+     "month": "2021-11",
+     "items": 334325
+    },
+    {
+     "month": "2021-12",
+     "items": 358599
+    },
+    {
+     "month": "2022-01",
+     "items": 302002
+    },
+    {
+     "month": "2022-02",
+     "items": 252510
+    },
+    {
+     "month": "2022-03",
+     "items": 314054
+    },
+    {
+     "month": "2022-04",
+     "items": 297780
+    },
+    {
+     "month": "2022-05",
+     "items": 271477
+    },
+    {
+     "month": "2022-06",
+     "items": 264241
+    },
+    {
+     "month": "2022-07",
+     "items": 259978
+    },
+    {
+     "month": "2022-08",
+     "items": 236126
+    },
+    {
+     "month": "2022-09",
+     "items": 256499
+    },
+    {
+     "month": "2022-10",
+     "items": 332472
+    },
+    {
+     "month": "2022-11",
+     "items": 361283
+    },
+    {
+     "month": "2022-12",
+     "items": 613618
+    },
+    {
+     "month": "2023-01",
+     "items": 502217
+    },
+    {
+     "month": "2023-02",
+     "items": 364914
+    },
+    {
+     "month": "2023-03",
+     "items": 390924
+    },
+    {
+     "month": "2023-04",
+     "items": 314217
+    },
+    {
+     "month": "2023-05",
+     "items": 311315
+    },
+    {
+     "month": "2023-06",
+     "items": 281527
+    },
+    {
+     "month": "2023-07",
+     "items": 264253
+    },
+    {
+     "month": "2023-08",
+     "items": 281682
+    },
+    {
+     "month": "2023-09",
+     "items": 271669
+    },
+    {
+     "month": "2023-10",
+     "items": 345083
+    },
+    {
+     "month": "2023-11",
+     "items": 387048
+    },
+    {
+     "month": "2023-12",
+     "items": 444006
+    },
+    {
+     "month": "2024-01",
+     "items": 485533
+    },
+    {
+     "month": "2024-02",
+     "items": 399618
+    },
+    {
+     "month": "2024-03",
+     "items": 385962
+    },
+    {
+     "month": "2024-04",
+     "items": 385974
+    },
+    {
+     "month": "2024-05",
+     "items": 350500
+    },
+    {
+     "month": "2024-06",
+     "items": 300372
+    },
+    {
+     "month": "2024-07",
+     "items": 311541
+    },
+    {
+     "month": "2024-08",
+     "items": 252230
+    },
+    {
+     "month": "2024-09",
+     "items": 272926
+    },
+    {
+     "month": "2024-10",
+     "items": 369996
+    },
+    {
+     "month": "2024-11",
+     "items": 381317
+    },
+    {
+     "month": "2024-12",
+     "items": 470699
+    },
+    {
+     "month": "2025-01",
+     "items": 474601
+    },
+    {
+     "month": "2025-02",
+     "items": 358416
+    },
+    {
+     "month": "2025-03",
+     "items": 350673
+    },
+    {
+     "month": "2025-04",
+     "items": 327732
+    },
+    {
+     "month": "2025-05",
+     "items": 293604
+    },
+    {
+     "month": "2025-06",
+     "items": 272200
+    },
+    {
+     "month": "2025-07",
+     "items": 254474
+    },
+    {
+     "month": "2025-08",
+     "items": 231841
+    },
+    {
+     "month": "2025-09",
+     "items": 275742
+    },
+    {
+     "month": "2025-10",
+     "items": 358034
+    },
+    {
+     "month": "2025-11",
+     "items": 339386
+    },
+    {
+     "month": "2025-12",
+     "items": 444807
+    },
+    {
+     "month": "2026-01",
+     "items": 444325
+    },
+    {
+     "month": "2026-02",
+     "items": 348766
+    },
+    {
+     "month": "2026-03",
+     "items": 358454
+    },
+    {
+     "month": "2026-04",
+     "items": 326239
+    },
+    {
+     "month": "2026-05",
+     "items": 287830
+    },
+    {
+     "month": "2026-06",
+     "items": 281594
+    },
+    {
+     "month": "2026-07",
+     "items": 259870
+    },
+    {
+     "month": "2026-08",
+     "items": 229788
+    },
+    {
+     "month": "2026-09",
+     "items": 288978
+    }
+   ],
+   "cost_last_12m": 4913910,
+   "cost_yoy_pct": -8.7,
+   "items_last_12m": 3968071,
+   "yoy_growth_pct": -2.3,
+   "seasonal_index": {
+    "1": 1.365,
+    "2": 1.075,
+    "3": 1.064,
+    "4": 1.01,
+    "5": 0.906,
+    "6": 0.83,
+    "7": 0.802,
+    "8": 0.694,
+    "9": 0.814,
+    "10": 1.043,
+    "11": 1.076,
+    "12": 1.321
+   },
+   "peak_month": 1,
+   "p90_last_36m": 444566,
+   "forecast": [
+    {
+     "month": "2026-10",
+     "forecast": 358034,
+     "lower": 336969,
+     "upper": 379099,
+     "flags": [
+      "Surge"
+     ]
+    },
+    {
+     "month": "2026-11",
+     "forecast": 339386,
+     "lower": 318321,
+     "upper": 360451,
+     "flags": []
+    },
+    {
+     "month": "2026-12",
+     "forecast": 444807,
+     "lower": 423742,
+     "upper": 465872,
+     "flags": [
+      "High demand",
+      "Surge"
+     ]
+    },
+    {
+     "month": "2027-01",
+     "forecast": 444325,
+     "lower": 423260,
+     "upper": 465390,
+     "flags": []
+    },
+    {
+     "month": "2027-02",
+     "forecast": 348766,
+     "lower": 327701,
+     "upper": 369831,
+     "flags": []
+    },
+    {
+     "month": "2027-03",
+     "forecast": 358454,
+     "lower": 337389,
+     "upper": 379519,
+     "flags": []
+    }
+   ],
+   "evaluation": {
+    "medicine": "Doxycycline",
+    "holt_winters_mape": 4.25,
+    "seasonal_naive_mape": 3.88,
+    "selected_model": "Seasonal naive"
+   },
+   "regions": [
+    {
+     "region": "Midlands",
+     "items": 840193,
+     "share_pct": 21.6
+    },
+    {
+     "region": "North East and Yorkshire",
+     "items": 667634,
+     "share_pct": 17.2
+    },
+    {
+     "region": "North West",
+     "items": 564060,
+     "share_pct": 14.5
+    },
+    {
+     "region": "South East",
+     "items": 532080,
+     "share_pct": 13.7
+    },
+    {
+     "region": "East of England",
+     "items": 500181,
+     "share_pct": 12.9
+    },
+    {
+     "region": "South West",
+     "items": 433450,
+     "share_pct": 11.1
+    },
+    {
+     "region": "London",
+     "items": 351228,
+     "share_pct": 9.0
+    }
+   ]
+  },
+  {
+   "name": "Oseltamivir",
+   "bnf_code": "0503040B0",
+   "history": [
+    {
+     "month": "2021-10",
+     "items": 70
+    },
+    {
+     "month": "2021-11",
+     "items": 83
+    },
+    {
+     "month": "2021-12",
+     "items": 211
+    },
+    {
+     "month": "2022-01",
+     "items": 83
+    },
+    {
+     "month": "2022-02",
+     "items": 44
+    },
+    {
+     "month": "2022-03",
+     "items": 169
+    },
+    {
+     "month": "2022-04",
+     "items": 265
+    },
+    {
+     "month": "2022-05",
+     "items": 156
+    },
+    {
+     "month": "2022-06",
+     "items": 59
+    },
+    {
+     "month": "2022-07",
+     "items": 42
+    },
+    {
+     "month": "2022-08",
+     "items": 39
+    },
+    {
+     "month": "2022-09",
+     "items": 85
+    },
+    {
+     "month": "2022-10",
+     "items": 341
+    },
+    {
+     "month": "2022-11",
+     "items": 995
+    },
+    {
+     "month": "2022-12",
+     "items": 9804
+    },
+    {
+     "month": "2023-01",
+     "items": 6175
+    },
+    {
+     "month": "2023-02",
+     "items": 808
+    },
+    {
+     "month": "2023-03",
+     "items": 352
+    },
+    {
+     "month": "2023-04",
+     "items": 202
+    },
+    {
+     "month": "2023-05",
+     "items": 90
+    },
+    {
+     "month": "2023-06",
+     "items": 52
+    },
+    {
+     "month": "2023-07",
+     "items": 37
+    },
+    {
+     "month": "2023-08",
+     "items": 27
+    },
+    {
+     "month": "2023-09",
+     "items": 44
+    },
+    {
+     "month": "2023-10",
+     "items": 122
+    },
+    {
+     "month": "2023-11",
+     "items": 102
+    },
+    {
+     "month": "2023-12",
+     "items": 1829
+    },
+    {
+     "month": "2024-01",
+     "items": 4967
+    },
+    {
+     "month": "2024-02",
+     "items": 3592
+    },
+    {
+     "month": "2024-03",
+     "items": 1619
+    },
+    {
+     "month": "2024-04",
+     "items": 906
+    },
+    {
+     "month": "2024-05",
+     "items": 346
+    },
+    {
+     "month": "2024-06",
+     "items": 119
+    },
+    {
+     "month": "2024-07",
+     "items": 153
+    },
+    {
+     "month": "2024-08",
+     "items": 55
+    },
+    {
+     "month": "2024-09",
+     "items": 163
+    },
+    {
+     "month": "2024-10",
+     "items": 356
+    },
+    {
+     "month": "2024-11",
+     "items": 997
+    },
+    {
+     "month": "2024-12",
+     "items": 8871
+    },
+    {
+     "month": "2025-01",
+     "items": 14323
+    },
+    {
+     "month": "2025-02",
+     "items": 4522
+    },
+    {
+     "month": "2025-03",
+     "items": 2242
+    },
+    {
+     "month": "2025-04",
+     "items": 1256
+    },
+    {
+     "month": "2025-05",
+     "items": 350
+    },
+    {
+     "month": "2025-06",
+     "items": 212
+    },
+    {
+     "month": "2025-07",
+     "items": 91
+    },
+    {
+     "month": "2025-08",
+     "items": 113
+    },
+    {
+     "month": "2025-09",
+     "items": 184
+    },
+    {
+     "month": "2025-10",
+     "items": 1128
+    },
+    {
+     "month": "2025-11",
+     "items": 3761
+    },
+    {
+     "month": "2025-12",
+     "items": 14247
+    },
+    {
+     "month": "2026-01",
+     "items": 10414
+    },
+    {
+     "month": "2026-02",
+     "items": 2442
+    },
+    {
+     "month": "2026-03",
+     "items": 756
+    },
+    {
+     "month": "2026-04",
+     "items": 723
+    },
+    {
+     "month": "2026-05",
+     "items": 310
+    },
+    {
+     "month": "2026-06",
+     "items": 108
+    },
+    {
+     "month": "2026-07",
+     "items": 79
+    },
+    {
+     "month": "2026-08",
+     "items": 192
+    },
+    {
+     "month": "2026-09",
+     "items": 918
+    }
+   ],
+   "cost_last_12m": 443266,
+   "cost_yoy_pct": 6.9,
+   "items_last_12m": 35078,
+   "yoy_growth_pct": 4.7,
+   "seasonal_index": {
+    "1": 4.317,
+    "2": 1.534,
+    "3": 0.671,
+    "4": 0.419,
+    "5": 0.146,
+    "6": 0.064,
+    "7": 0.047,
+    "8": 0.052,
+    "9": 0.184,
+    "10": 0.233,
+    "11": 0.706,
+    "12": 3.626
+   },
+   "peak_month": 1,
+   "p90_last_36m": 6919,
+   "forecast": [
+    {
+     "month": "2026-10",
+     "forecast": 1128,
+     "lower": 0,
+     "upper": 3980,
+     "flags": [
+      "Surge"
+     ]
+    },
+    {
+     "month": "2026-11",
+     "forecast": 3761,
+     "lower": 909,
+     "upper": 6613,
+     "flags": [
+      "Surge"
+     ]
+    },
+    {
+     "month": "2026-12",
+     "forecast": 14247,
+     "lower": 11395,
+     "upper": 17099,
+     "flags": [
+      "High demand",
+      "Surge"
+     ]
+    },
+    {
+     "month": "2027-01",
+     "forecast": 10414,
+     "lower": 7562,
+     "upper": 13266,
+     "flags": [
+      "High demand"
+     ]
+    },
+    {
+     "month": "2027-02",
+     "forecast": 2442,
+     "lower": 0,
+     "upper": 5294,
+     "flags": []
+    },
+    {
+     "month": "2027-03",
+     "forecast": 756,
+     "lower": 0,
+     "upper": 3608,
+     "flags": []
+    }
+   ],
+   "evaluation": {
+    "medicine": "Oseltamivir",
+    "holt_winters_mape": 78.46,
+    "seasonal_naive_mape": 68.18,
+    "selected_model": "Seasonal naive"
+   },
+   "regions": [
+    {
+     "region": "North East and Yorkshire",
+     "items": 8308,
+     "share_pct": 25.1
+    },
+    {
+     "region": "North West",
+     "items": 6732,
+     "share_pct": 20.3
+    },
+    {
+     "region": "Midlands",
+     "items": 5747,
+     "share_pct": 17.4
+    },
+    {
+     "region": "South East",
+     "items": 4939,
+     "share_pct": 14.9
+    },
+    {
+     "region": "South West",
+     "items": 3977,
+     "share_pct": 12.0
+    },
+    {
+     "region": "London",
+     "items": 2557,
+     "share_pct": 7.7
+    },
+    {
+     "region": "East of England",
+     "items": 833,
+     "share_pct": 2.5
+    }
+   ]
+  },
+  {
+   "name": "Paracetamol",
+   "bnf_code": "0407010H0",
+   "history": [
+    {
+     "month": "2021-10",
+     "items": 1329017
+    },
+    {
+     "month": "2021-11",
+     "items": 1379126
+    },
+    {
+     "month": "2021-12",
+     "items": 1443926
+    },
+    {
+     "month": "2022-01",
+     "items": 1350212
+    },
+    {
+     "month": "2022-02",
+     "items": 1248130
+    },
+    {
+     "month": "2022-03",
+     "items": 1412911
+    },
+    {
+     "month": "2022-04",
+     "items": 1326765
+    },
+    {
+     "month": "2022-05",
+     "items": 1368738
+    },
+    {
+     "month": "2022-06",
+     "items": 1329893
+    },
+    {
+     "month": "2022-07",
+     "items": 1318175
+    },
+    {
+     "month": "2022-08",
+     "items": 1349974
+    },
+    {
+     "month": "2022-09",
+     "items": 1338736
+    },
+    {
+     "month": "2022-10",
+     "items": 1338291
+    },
+    {
+     "month": "2022-11",
+     "items": 1371338
+    },
+    {
+     "month": "2022-12",
+     "items": 1392074
+    },
+    {
+     "month": "2023-01",
+     "items": 1368053
+    },
+    {
+     "month": "2023-02",
+     "items": 1240271
+    },
+    {
+     "month": "2023-03",
+     "items": 1403633
+    },
+    {
+     "month": "2023-04",
+     "items": 1254622
+    },
+    {
+     "month": "2023-05",
+     "items": 1339800
+    },
+    {
+     "month": "2023-06",
+     "items": 1357392
+    },
+    {
+     "month": "2023-07",
+     "items": 1311985
+    },
+    {
+     "month": "2023-08",
+     "items": 1344811
+    },
+    {
+     "month": "2023-09",
+     "items": 1313475
+    },
+    {
+     "month": "2023-10",
+     "items": 1346446
+    },
+    {
+     "month": "2023-11",
+     "items": 1358314
+    },
+    {
+     "month": "2023-12",
+     "items": 1345883
+    },
+    {
+     "month": "2024-01",
+     "items": 1384879
+    },
+    {
+     "month": "2024-02",
+     "items": 1288504
+    },
+    {
+     "month": "2024-03",
+     "items": 1297413
+    },
+    {
+     "month": "2024-04",
+     "items": 1345675
+    },
+    {
+     "month": "2024-05",
+     "items": 1370092
+    },
+    {
+     "month": "2024-06",
+     "items": 1275070
+    },
+    {
+     "month": "2024-07",
+     "items": 1387615
+    },
+    {
+     "month": "2024-08",
+     "items": 1326063
+    },
+    {
+     "month": "2024-09",
+     "items": 1293968
+    },
+    {
+     "month": "2024-10",
+     "items": 1385529
+    },
+    {
+     "month": "2024-11",
+     "items": 1316653
+    },
+    {
+     "month": "2024-12",
+     "items": 1360396
+    },
+    {
+     "month": "2025-01",
+     "items": 1379962
+    },
+    {
+     "month": "2025-02",
+     "items": 1218183
+    },
+    {
+     "month": "2025-03",
+     "items": 1283956
+    },
+    {
+     "month": "2025-04",
+     "items": 1299127
+    },
+    {
+     "month": "2025-05",
+     "items": 1330920
+    },
+    {
+     "month": "2025-06",
+     "items": 1284208
+    },
+    {
+     "month": "2025-07",
+     "items": 1365943
+    },
+    {
+     "month": "2025-08",
+     "items": 1251065
+    },
+    {
+     "month": "2025-09",
+     "items": 1323161
+    },
+    {
+     "month": "2025-10",
+     "items": 1368069
+    },
+    {
+     "month": "2025-11",
+     "items": 1253154
+    },
+    {
+     "month": "2025-12",
+     "items": 1392046
+    },
+    {
+     "month": "2026-01",
+     "items": 1327550
+    },
+    {
+     "month": "2026-02",
+     "items": 1216122
+    },
+    {
+     "month": "2026-03",
+     "items": 1325157
+    },
+    {
+     "month": "2026-04",
+     "items": 1312170
+    },
+    {
+     "month": "2026-05",
+     "items": 1262872
+    },
+    {
+     "month": "2026-06",
+     "items": 1315296
+    },
+    {
+     "month": "2026-07",
+     "items": 1364820
+    },
+    {
+     "month": "2026-08",
+     "items": 1225420
+    },
+    {
+     "month": "2026-09",
+     "items": 1336213
+    }
+   ],
+   "cost_last_12m": 60008893,
+   "cost_yoy_pct": -9.4,
+   "items_last_12m": 15698889,
+   "yoy_growth_pct": -0.6,
+   "seasonal_index": {
+    "1": 1.033,
+    "2": 0.94,
+    "3": 0.987,
+    "4": 0.999,
+    "5": 1.001,
+    "6": 0.978,
+    "7": 1.04,
+    "8": 0.96,
+    "9": 0.998,
+    "10": 1.035,
+    "11": 0.992,
+    "12": 1.035
+   },
+   "peak_month": 7,
+   "p90_last_36m": 1382420,
+   "forecast": [
+    {
+     "month": "2026-10",
+     "forecast": 1368069,
+     "lower": 1321996,
+     "upper": 1414142,
+     "flags": []
+    },
+    {
+     "month": "2026-11",
+     "forecast": 1253154,
+     "lower": 1207081,
+     "upper": 1299227,
+     "flags": []
+    },
+    {
+     "month": "2026-12",
+     "forecast": 1392046,
+     "lower": 1345973,
+     "upper": 1438119,
+     "flags": [
+      "High demand"
+     ]
+    },
+    {
+     "month": "2027-01",
+     "forecast": 1327550,
+     "lower": 1281477,
+     "upper": 1373623,
+     "flags": []
+    },
+    {
+     "month": "2027-02",
+     "forecast": 1216122,
+     "lower": 1170049,
+     "upper": 1262195,
+     "flags": []
+    },
+    {
+     "month": "2027-03",
+     "forecast": 1325157,
+     "lower": 1279084,
+     "upper": 1371230,
+     "flags": []
+    }
+   ],
+   "evaluation": {
+    "medicine": "Paracetamol",
+    "holt_winters_mape": 2.94,
+    "seasonal_naive_mape": 2.31,
+    "selected_model": "Seasonal naive"
+   },
+   "regions": [
+    {
+     "region": "North East and Yorkshire",
+     "items": 3541710,
+     "share_pct": 22.6
+    },
+    {
+     "region": "Midlands",
+     "items": 3429894,
+     "share_pct": 21.9
+    },
+    {
+     "region": "North West",
+     "items": 2230861,
+     "share_pct": 14.2
+    },
+    {
+     "region": "South East",
+     "items": 1827294,
+     "share_pct": 11.7
+    },
+    {
+     "region": "South West",
+     "items": 1821403,
+     "share_pct": 11.6
+    },
+    {
+     "region": "London",
+     "items": 1440722,
+     "share_pct": 9.2
+    },
+    {
+     "region": "East of England",
+     "items": 1391823,
+     "share_pct": 8.9
+    }
+   ]
+  },
+  {
+   "name": "Prednisolone",
+   "bnf_code": "0603020T0",
+   "history": [
+    {
+     "month": "2021-10",
+     "items": 569137
+    },
+    {
+     "month": "2021-11",
+     "items": 594936
+    },
+    {
+     "month": "2021-12",
+     "items": 629209
+    },
+    {
+     "month": "2022-01",
+     "items": 540559
+    },
+    {
+     "month": "2022-02",
+     "items": 483215
+    },
+    {
+     "month": "2022-03",
+     "items": 566665
+    },
+    {
+     "month": "2022-04",
+     "items": 530788
+    },
+    {
+     "month": "2022-05",
+     "items": 530323
+    },
+    {
+     "month": "2022-06",
+     "items": 518720
+    },
+    {
+     "month": "2022-07",
+     "items": 507414
+    },
+    {
+     "month": "2022-08",
+     "items": 488321
+    },
+    {
+     "month": "2022-09",
+     "items": 511156
+    },
+    {
+     "month": "2022-10",
+     "items": 573947
+    },
+    {
+     "month": "2022-11",
+     "items": 603644
+    },
+    {
+     "month": "2022-12",
+     "items": 775189
+    },
+    {
+     "month": "2023-01",
+     "items": 657176
+    },
+    {
+     "month": "2023-02",
+     "items": 542298
+    },
+    {
+     "month": "2023-03",
+     "items": 597108
+    },
+    {
+     "month": "2023-04",
+     "items": 508142
+    },
+    {
+     "month": "2023-05",
+     "items": 529009
+    },
+    {
+     "month": "2023-06",
+     "items": 528116
+    },
+    {
+     "month": "2023-07",
+     "items": 488767
+    },
+    {
+     "month": "2023-08",
+     "items": 500151
+    },
+    {
+     "month": "2023-09",
+     "items": 495159
+    },
+    {
+     "month": "2023-10",
+     "items": 567089
+    },
+    {
+     "month": "2023-11",
+     "items": 604811
+    },
+    {
+     "month": "2023-12",
+     "items": 646008
+    },
+    {
+     "month": "2024-01",
+     "items": 644100
+    },
+    {
+     "month": "2024-02",
+     "items": 562944
+    },
+    {
+     "month": "2024-03",
+     "items": 558843
+    },
+    {
+     "month": "2024-04",
+     "items": 556520
+    },
+    {
+     "month": "2024-05",
+     "items": 545078
+    },
+    {
+     "month": "2024-06",
+     "items": 491556
+    },
+    {
+     "month": "2024-07",
+     "items": 521380
+    },
+    {
+     "month": "2024-08",
+     "items": 463068
+    },
+    {
+     "month": "2024-09",
+     "items": 478381
+    },
+    {
+     "month": "2024-10",
+     "items": 575917
+    },
+    {
+     "month": "2024-11",
+     "items": 572958
+    },
+    {
+     "month": "2024-12",
+     "items": 643661
+    },
+    {
+     "month": "2025-01",
+     "items": 619911
+    },
+    {
+     "month": "2025-02",
+     "items": 498523
+    },
+    {
+     "month": "2025-03",
+     "items": 505326
+    },
+    {
+     "month": "2025-04",
+     "items": 493077
+    },
+    {
+     "month": "2025-05",
+     "items": 479559
+    },
+    {
+     "month": "2025-06",
+     "items": 454447
+    },
+    {
+     "month": "2025-07",
+     "items": 456717
+    },
+    {
+     "month": "2025-08",
+     "items": 415649
+    },
+    {
+     "month": "2025-09",
+     "items": 468637
+    },
+    {
+     "month": "2025-10",
+     "items": 538442
+    },
+    {
+     "month": "2025-11",
+     "items": 503444
+    },
+    {
+     "month": "2025-12",
+     "items": 620853
+    },
+    {
+     "month": "2026-01",
+     "items": 573196
+    },
+    {
+     "month": "2026-02",
+     "items": 478966
+    },
+    {
+     "month": "2026-03",
+     "items": 504749
+    },
+    {
+     "month": "2026-04",
+     "items": 476730
+    },
+    {
+     "month": "2026-05",
+     "items": 450245
+    },
+    {
+     "month": "2026-06",
+     "items": 456501
+    },
+    {
+     "month": "2026-07",
+     "items": 449993
+    },
+    {
+     "month": "2026-08",
+     "items": 397677
+    },
+    {
+     "month": "2026-09",
+     "items": 468350
+    }
+   ],
+   "cost_last_12m": 13388954,
+   "cost_yoy_pct": 1.8,
+   "items_last_12m": 5919146,
+   "yoy_growth_pct": -4.3,
+   "seasonal_index": {
+    "1": 1.176,
+    "2": 0.986,
+    "3": 1.004,
+    "4": 0.977,
+    "5": 0.944,
+    "6": 0.898,
+    "7": 0.914,
+    "8": 0.817,
+    "9": 0.906,
+    "10": 1.077,
+    "11": 1.076,
+    "12": 1.223
+   },
+   "peak_month": 12,
+   "p90_last_36m": 620382,
+   "forecast": [
+    {
+     "month": "2026-10",
+     "forecast": 515542,
+     "lower": 484336,
+     "upper": 546748,
+     "flags": []
+    },
+    {
+     "month": "2026-11",
+     "forecast": 526220,
+     "lower": 495015,
+     "upper": 557426,
+     "flags": []
+    },
+    {
+     "month": "2026-12",
+     "forecast": 604943,
+     "lower": 573737,
+     "upper": 636149,
+     "flags": []
+    },
+    {
+     "month": "2027-01",
+     "forecast": 553821,
+     "lower": 522615,
+     "upper": 585027,
+     "flags": []
+    },
+    {
+     "month": "2027-02",
+     "forecast": 468660,
+     "lower": 437454,
+     "upper": 499866,
+     "flags": []
+    },
+    {
+     "month": "2027-03",
+     "forecast": 498715,
+     "lower": 467509,
+     "upper": 529920,
+     "flags": []
+    }
+   ],
+   "evaluation": {
+    "medicine": "Prednisolone",
+    "holt_winters_mape": 3.32,
+    "seasonal_naive_mape": 4.44,
+    "selected_model": "Holt-Winters"
+   },
+   "regions": [
+    {
+     "region": "Midlands",
+     "items": 1189888,
+     "share_pct": 20.3
+    },
+    {
+     "region": "North East and Yorkshire",
+     "items": 1015991,
+     "share_pct": 17.4
+    },
+    {
+     "region": "South East",
+     "items": 874365,
+     "share_pct": 14.9
+    },
+    {
+     "region": "North West",
+     "items": 785235,
+     "share_pct": 13.4
+    },
+    {
+     "region": "East of England",
+     "items": 765384,
+     "share_pct": 13.1
+    },
+    {
+     "region": "South West",
+     "items": 646990,
+     "share_pct": 11.0
+    },
+    {
+     "region": "London",
+     "items": 577473,
+     "share_pct": 9.9
+    }
+   ]
+  },
+  {
+   "name": "Salbutamol",
+   "bnf_code": "0301011R0",
+   "history": [
+    {
+     "month": "2021-10",
+     "items": 1813799
+    },
+    {
+     "month": "2021-11",
+     "items": 1877635
+    },
+    {
+     "month": "2021-12",
+     "items": 1983947
+    },
+    {
+     "month": "2022-01",
+     "items": 1786679
+    },
+    {
+     "month": "2022-02",
+     "items": 1620029
+    },
+    {
+     "month": "2022-03",
+     "items": 1855982
+    },
+    {
+     "month": "2022-04",
+     "items": 1714468
+    },
+    {
+     "month": "2022-05",
+     "items": 1794024
+    },
+    {
+     "month": "2022-06",
+     "items": 1788585
+    },
+    {
+     "month": "2022-07",
+     "items": 1772287
+    },
+    {
+     "month": "2022-08",
+     "items": 1709051
+    },
+    {
+     "month": "2022-09",
+     "items": 1757240
+    },
+    {
+     "month": "2022-10",
+     "items": 1791646
+    },
+    {
+     "month": "2022-11",
+     "items": 1852617
+    },
+    {
+     "month": "2022-12",
+     "items": 2044686
+    },
+    {
+     "month": "2023-01",
+     "items": 1886827
+    },
+    {
+     "month": "2023-02",
+     "items": 1671848
+    },
+    {
+     "month": "2023-03",
+     "items": 1850753
+    },
+    {
+     "month": "2023-04",
+     "items": 1624641
+    },
+    {
+     "month": "2023-05",
+     "items": 1734367
+    },
+    {
+     "month": "2023-06",
+     "items": 1833173
+    },
+    {
+     "month": "2023-07",
+     "items": 1680927
+    },
+    {
+     "month": "2023-08",
+     "items": 1655107
+    },
+    {
+     "month": "2023-09",
+     "items": 1679207
+    },
+    {
+     "month": "2023-10",
+     "items": 1776672
+    },
+    {
+     "month": "2023-11",
+     "items": 1847439
+    },
+    {
+     "month": "2023-12",
+     "items": 1859158
+    },
+    {
+     "month": "2024-01",
+     "items": 1863167
+    },
+    {
+     "month": "2024-02",
+     "items": 1691785
+    },
+    {
+     "month": "2024-03",
+     "items": 1706126
+    },
+    {
+     "month": "2024-04",
+     "items": 1730167
+    },
+    {
+     "month": "2024-05",
+     "items": 1756957
+    },
+    {
+     "month": "2024-06",
+     "items": 1635789
+    },
+    {
+     "month": "2024-07",
+     "items": 1733197
+    },
+    {
+     "month": "2024-08",
+     "items": 1581953
+    },
+    {
+     "month": "2024-09",
+     "items": 1619305
+    },
+    {
+     "month": "2024-10",
+     "items": 1756358
+    },
+    {
+     "month": "2024-11",
+     "items": 1695337
+    },
+    {
+     "month": "2024-12",
+     "items": 1746789
+    },
+    {
+     "month": "2025-01",
+     "items": 1708588
+    },
+    {
+     "month": "2025-02",
+     "items": 1449786
+    },
+    {
+     "month": "2025-03",
+     "items": 1505554
+    },
+    {
+     "month": "2025-04",
+     "items": 1468124
+    },
+    {
+     "month": "2025-05",
+     "items": 1484050
+    },
+    {
+     "month": "2025-06",
+     "items": 1405802
+    },
+    {
+     "month": "2025-07",
+     "items": 1431973
+    },
+    {
+     "month": "2025-08",
+     "items": 1266700
+    },
+    {
+     "month": "2025-09",
+     "items": 1388338
+    },
+    {
+     "month": "2025-10",
+     "items": 1417658
+    },
+    {
+     "month": "2025-11",
+     "items": 1296261
+    },
+    {
+     "month": "2025-12",
+     "items": 1473944
+    },
+    {
+     "month": "2026-01",
+     "items": 1369992
+    },
+    {
+     "month": "2026-02",
+     "items": 1199836
+    },
+    {
+     "month": "2026-03",
+     "items": 1276981
+    },
+    {
+     "month": "2026-04",
+     "items": 1215248
+    },
+    {
+     "month": "2026-05",
+     "items": 1158932
+    },
+    {
+     "month": "2026-06",
+     "items": 1197098
+    },
+    {
+     "month": "2026-07",
+     "items": 1206869
+    },
+    {
+     "month": "2026-08",
+     "items": 1036953
+    },
+    {
+     "month": "2026-09",
+     "items": 1171540
+    }
+   ],
+   "cost_last_12m": 45525204,
+   "cost_yoy_pct": -14.5,
+   "items_last_12m": 15021312,
+   "yoy_growth_pct": -17.9,
+   "seasonal_index": {
+    "1": 1.096,
+    "2": 0.962,
+    "3": 0.995,
+    "4": 0.978,
+    "5": 0.975,
+    "6": 0.94,
+    "7": 0.969,
+    "8": 0.861,
+    "9": 0.926,
+    "10": 1.098,
+    "11": 1.073,
+    "12": 1.126
+   },
+   "peak_month": 12,
+   "p90_last_36m": 1766814,
+   "forecast": [
+    {
+     "month": "2026-10",
+     "forecast": 1170847,
+     "lower": 1104626,
+     "upper": 1237067,
+     "flags": []
+    },
+    {
+     "month": "2026-11",
+     "forecast": 1169141,
+     "lower": 1102920,
+     "upper": 1235361,
+     "flags": []
+    },
+    {
+     "month": "2026-12",
+     "forecast": 1231807,
+     "lower": 1165587,
+     "upper": 1298028,
+     "flags": []
+    },
+    {
+     "month": "2027-01",
+     "forecast": 1158014,
+     "lower": 1091794,
+     "upper": 1224235,
+     "flags": []
+    },
+    {
+     "month": "2027-02",
+     "forecast": 1022274,
+     "lower": 956053,
+     "upper": 1088495,
+     "flags": []
+    },
+    {
+     "month": "2027-03",
+     "forecast": 1092719,
+     "lower": 1026498,
+     "upper": 1158939,
+     "flags": []
+    }
+   ],
+   "evaluation": {
+    "medicine": "Salbutamol",
+    "holt_winters_mape": 4.62,
+    "seasonal_naive_mape": 21.85,
+    "selected_model": "Holt-Winters"
+   },
+   "regions": [
+    {
+     "region": "Midlands",
+     "items": 3143667,
+     "share_pct": 21.0
+    },
+    {
+     "region": "North East and Yorkshire",
+     "items": 2766781,
+     "share_pct": 18.5
+    },
+    {
+     "region": "North West",
+     "items": 2594319,
+     "share_pct": 17.3
+    },
+    {
+     "region": "South East",
+     "items": 1984369,
+     "share_pct": 13.2
+    },
+    {
+     "region": "East of England",
+     "items": 1588328,
+     "share_pct": 10.6
+    },
+    {
+     "region": "London",
+     "items": 1574074,
+     "share_pct": 10.5
+    },
+    {
+     "region": "South West",
+     "items": 1340364,
+     "share_pct": 8.9
+    }
+   ]
+  }
+ ],
+ "source": "OpenPrescribing.net (NHSBSA English Prescribing Dataset)",
+ "first_month": "2021-10",
+ "last_month": "2026-09"
+}

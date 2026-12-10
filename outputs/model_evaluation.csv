@@ -1,0 +1,7 @@
+medicine,holt_winters_mape,seasonal_naive_mape,selected_model
+Amoxicillin,7.82,8.24,Holt-Winters
+Doxycycline,4.25,3.88,Seasonal naive
+Oseltamivir,78.46,68.18,Seasonal naive
+Paracetamol,2.94,2.31,Seasonal naive
+Prednisolone,3.32,4.44,Holt-Winters
+Salbutamol,4.62,21.85,Holt-Winters
