@@ -1,0 +1,207 @@
+<title>Medicine Demand Forecast</title>
+<meta name="claude:search" content="A dashboard of monthly prescription demand in England for six winter-sensitive medicines, with five years of history, a six-month forecast with a likely range, and months flagged for high demand or surges. Pick a medicine to see its trend, seasonal pattern, forecast accuracy and regional split. A portfolio data analysis project in the style of a demand-planning report.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a demand-planning report for a supply team
+   IDEA a pharmacy label / dispensing box: flat colour blocks, bold product names, exact figures
+   PICTURE the selected medicine's 5-year monthly demand with the 6-month forecast and its range
+   COLOUR white, ink #0b1410, emerald #00a86b (actuals), pink #ffd6e0 block, crimson #c8102e flags
+   TYPE Schibsted Grotesk 800 for titles and figures, Schibsted Grotesk 400/500 for text
+   LAYOUT laptop: finding title, medicine picker, big chart left + seasonal/accuracy right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b1410,#e9f5ef);--mute:light-dark(#4d5c55,#9fb5aa);--line:light-dark(#dfe6e2,#1d3529);--em:light-dark(#00a86b,#2fd393);--emsoft:light-dark(#e3f6ee,#0b2a1d);--pink:light-dark(#ffd6e0,#3a1a24);--flag:light-dark(#c8102e,#ff6b7f);--fc:light-dark(#0b1410,#e9f5ef)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--emsoft)}
+h1{font-weight:800;font-size:clamp(30px,4.2vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;max-width:22ch}
+.lede{color:var(--mute);max-width:68ch;margin:0}
+.picker{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.picker button{font:inherit;font-weight:700;font-size:15px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);padding:10px 16px;min-height:44px;border-radius:999px;cursor:pointer}
+.picker button:hover{background:var(--pink)}
+.picker button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.picker button:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin-top:22px}
+.kpi{padding:14px 16px 14px 0}
+.kpi b{display:block;font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.kpi>span{font-size:14px;color:var(--mute)}
+.up{color:var(--flag)}.down{color:var(--em)}
+.grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:28px;margin-top:26px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel h2{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.2;margin:0 0 4px}
+.panel p.sub{margin:0 0 10px;color:var(--mute);font-size:14px}
+.fig{position:relative;min-height:380px}.fig.s{min-height:200px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Schibsted Grotesk",system-ui,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+.acc{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.bar .t{height:14px;background:var(--line);position:relative}
+.bar .t i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.bar .t i.em{background:var(--em)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:14px;color:var(--mute);margin:8px 0 0}
+.box{background:var(--pink);padding:18px 20px;margin-top:28px}
+.box h2{margin:0 0 10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+th{font-weight:700;font-size:14px}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:4px;background:var(--flag);color:#fff;margin:1px 4px 1px 0;white-space:nowrap}
+.tag.s{background:var(--ink);color:var(--bg)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:28px}
+.cols h3{font-size:17px;margin:0 0 6px}
+.cols p,.cols li{font-size:15px;color:var(--mute);margin:0 0 6px}
+.cols ul{padding-left:18px;margin:0}
+footer{font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+a{color:inherit}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.fig{min-height:300px}}
+</style>
+
+<section class="band top"><div class="wrap">
+  <h1 id="title">Winter pushes up demand for antibiotics and flu antivirals</h1>
+  <p class="lede">England's monthly GP prescription items for six medicines, October 2021 to September 2026, with a six-month demand forecast and stock-risk flags. Built from public NHS prescribing data.</p>
+  <div class="picker" id="picker" role="group" aria-label="Choose a medicine"></div>
+  <div class="kpis" id="kpis"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="grid">
+    <div class="panel">
+      <h2 id="chartTitle"></h2>
+      <p class="sub" id="chartSub"></p>
+      <div class="fig" id="main"></div>
+      <div class="legend"><span><i style="background:var(--em)"></i>Actual items</span><span><i style="background:var(--fc)"></i>Forecast</span><span><i style="background:var(--pink);height:10px"></i>Likely range (about 80%)</span><span><i style="background:var(--flag);height:8px;width:8px;border-radius:50%"></i>Flagged month</span></div>
+    </div>
+    <div class="panel">
+      <h2>Seasonal pattern</h2>
+      <p class="sub" id="seasonSub"></p>
+      <div class="fig s" id="season"></div>
+      <div class="acc">
+        <h2>Forecast accuracy</h2>
+        <p class="sub">Error on the last 12 months held back from training (MAPE, lower is better)</p>
+        <div id="acc"></div>
+        <p class="note" id="accNote"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>Months to plan stock for</h2>
+    <div class="scroll"><table><thead><tr><th>Medicine</th><th>Month</th><th style="text-align:right">Forecast items</th><th style="text-align:right">Likely range</th><th>Flag</th></tr></thead><tbody id="risk"></tbody></table></div>
+    <p class="note">High demand: forecast above the busiest 10% of months in the last three years. Surge: more than 15% up on the month before.</p>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <h2 id="regTitle">Where it is prescribed</h2>
+      <p class="sub">Share of items by NHS England region, last 12 months</p>
+      <div id="regions"></div>
+    </div>
+    <div class="panel">
+      <h2>All six at a glance</h2>
+      <p class="sub">Items in the last 12 months and change on the year before</p>
+      <div class="scroll"><table><thead><tr><th>Medicine</th><th style="text-align:right">Items</th><th style="text-align:right">Change</th><th style="text-align:right">Cost</th></tr></thead><tbody id="all"></tbody></table></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--emsoft)"><div class="wrap cols">
+  <div><h3>Method</h3><ul>
+    <li>Data checked for duplicates, gaps and invalid values; 60 complete months per medicine.</li>
+    <li>Seasonal index: each calendar month's average over the last three years divided by the overall average.</li>
+    <li>Two models compared on a 12-month hold-out: Holt-Winters exponential smoothing (damped trend, multiplicative seasonality) and a seasonal-naive baseline (same month last year). The more accurate one is refitted on all data.</li>
+    <li>Range: forecast plus or minus 1.28 standard deviations of past errors.</li></ul></div>
+  <div><h3>Reading it carefully</h3><ul>
+    <li>Items count prescriptions dispensed in the community in England, not packs held in stock or hospital use.</li>
+    <li>Oseltamivir (Tamiflu) depends on when flu outbreaks are declared, so its forecast error is high; treat it as a watch signal, not a quantity.</li>
+    <li>The December 2022 jump in amoxicillin coincided with that winter's Strep A outbreak; one-off events like this are not predictable from history alone.</li></ul></div>
+  <div><h3>Source</h3><p>OpenPrescribing.net, Bennett Institute for Applied Data Science, University of Oxford, using the NHS Business Services Authority English Prescribing Dataset. Python (pandas, statsmodels) for analysis; this page in HTML and SVG.</p><p>An independent portfolio project, not produced by or for the NHS.</p></div>
+</div></section>
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+
+<script>
+{
+const D=__DATA__;
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmt=n=>Math.round(n).toLocaleString('en-GB');
+const short=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+'m':n>=1e3?Math.round(n/1e3)+'k':String(Math.round(n));
+const gbp=n=>'£'+(n>=1e6?(n/1e6).toFixed(1)+'m':Math.round(n/1e3)+'k');
+const lab=ym=>{const [y,m]=ym.split('-');return MON[+m-1]+' '+y};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const start=D.first_month.split('-').map(Number);
+const months=n=>Array.from({length:n},(_,i)=>{const t=start[0]*12+start[1]-1+i;return Math.floor(t/12)+'-'+String(t%12+1).padStart(2,'0')});
+let cur=D.medicines.find(m=>m.name==='Amoxicillin')||D.medicines[0];
+const $=id=>document.getElementById(id);
+
+$('picker').innerHTML=D.medicines.map(m=>`<button type="button" data-m="${esc(m.name)}">${esc(m.name)}</button>`).join('');
+$('picker').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=D.medicines.find(m=>m.name===b.dataset.m);render()});
+
+function drawMain(){
+  const s=$('main'),W=s.clientWidth,H=s.clientHeight,m=cur;
+  const hm=months(m.history.length),f=m.forecast;
+  const L=W<520?44:56,R=W<520?14:24,T=24,B=30;
+  const n=hm.length+f.length;
+  const maxV=Math.max(...m.history,...f.map(x=>x.upper))*1.08;
+  const x=i=>L+(W-L-R)*i/(n-1),y=v=>T+(H-T-B)*(1-v/maxV);
+  const step=maxV/4,mag=10**Math.floor(Math.log10(step)),tick=Math.ceil(step/mag)*mag;
+  let g='';
+  for(let v=0;v<=maxV;v+=tick)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${short(v)}</text>`;
+  hm.forEach((ym,i)=>{if(ym.endsWith('-01')&&(W>=520||+ym.slice(0,4)%2===0))g+=`<line x1="${x(i)}" x2="${x(i)}" y1="${H-B}" y2="${H-B+5}" stroke="var(--mute)"/><text x="${x(i)}" y="${H-8}" text-anchor="middle">${ym.slice(0,4)}</text>`});
+  const i0=hm.length-1;
+  const band=[`${x(i0)},${y(m.history[i0])}`,...f.map((p,k)=>`${x(i0+1+k)},${y(p.upper)}`),...f.map((p,k)=>`${x(i0+1+k)},${y(p.lower)}`).reverse()].join(' ');
+  g+=`<rect x="${x(i0)}" y="${T}" width="${W-R-x(i0)}" height="${H-T-B}" fill="var(--emsoft)"/>`;
+  g+=`<text x="${W-R-4}" y="${T+14}" text-anchor="end">${W<520?'Fcst':'Forecast'}</text>`;
+  g+=`<polygon points="${band}" fill="var(--pink)"/>`;
+  g+=`<polyline points="${m.history.map((v,i)=>x(i)+','+y(v)).join(' ')}" fill="none" stroke="var(--em)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  g+=`<polyline points="${[[i0,m.history[i0]],...f.map((p,k)=>[i0+1+k,p.forecast])].map(([i,v])=>x(i)+','+y(v)).join(' ')}" fill="none" stroke="var(--fc)" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+  f.forEach((p,k)=>{if(p.flags.length)g+=`<circle cx="${x(i0+1+k)}" cy="${y(p.forecast)}" r="5" fill="var(--flag)" stroke="var(--bg)" stroke-width="2"/>`});
+  const iMax=m.history.indexOf(Math.max(...m.history));
+  const ax=x(iMax),ay=y(m.history[iMax]),right=ax<W*0.6;
+  g+=`<text x="${ax+(right?10:-10)}" y="${Math.max(T+12,ay)}" text-anchor="${right?'start':'end'}" style="fill:var(--ink)">Peak ${fmt(m.history[iMax])}, ${lab(hm[iMax])}</text>`;
+  s.innerHTML=`<svg role="img" aria-label="Monthly items for ${esc(m.name)} with forecast">${g}</svg>`;
+}
+function drawSeason(){
+  const s=$('season'),W=s.clientWidth,H=s.clientHeight,idx=cur.seasonal_index;
+  const vals=MON.map((_,i)=>idx[i+1]||0),mx=Math.max(...vals,1.2),B=22,T=8;
+  const bw=(W-8)/12,y=v=>T+(H-T-B)*(1-v/mx);
+  let g=`<line x1="0" x2="${W}" y1="${y(1)}" y2="${y(1)}" stroke="var(--mute)" stroke-dasharray="3 3"/>`;
+  vals.forEach((v,i)=>{const hot=v>=1.1;g+=`<rect x="${4+i*bw+2}" y="${y(v)}" width="${bw-4}" height="${H-B-y(v)}" fill="${hot?'var(--flag)':'var(--em)'}"/><text x="${4+i*bw+bw/2}" y="${H-6}" text-anchor="middle">${W<360?MON[i][0]:MON[i]}</text>`});
+  s.innerHTML=`<svg role="img" aria-label="Seasonal index by month">${g}</svg>`;
+}
+function render(){
+  const m=cur,f=m.forecast,ev=m.evaluation;
+  document.querySelectorAll('#picker button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m.name));
+  const peak=f.reduce((a,b)=>b.forecast>a.forecast?b:a);
+  const flagged=f.filter(p=>p.flags.length).length;
+  $('kpis').innerHTML=[
+    [fmt(m.items_last_12m),'items, last 12 months'],
+    [`<span class="${m.yoy_growth_pct>0?'up':'down'}">${m.yoy_growth_pct>0?'+':''}${m.yoy_growth_pct}%</span>`,'change on the year before'],
+    [gbp(m.cost_last_12m),'NHS cost, last 12 months'],
+    [fmt(peak.forecast),'forecast peak, '+lab(peak.month)],
+    [String(flagged),flagged===1?'month flagged ahead':'months flagged ahead']
+  ].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${esc(s)}</span></div>`).join('');
+  $('chartTitle').textContent=`${m.name}: forecast to reach ${fmt(peak.forecast)} items in ${lab(peak.month)}`;
+  $('chartSub').textContent=`Monthly prescription items in England, ${lab(D.first_month)} to ${lab(D.last_month)}, then forecast to ${lab(f[f.length-1].month)} (${ev.selected_model}). BNF ${m.bnf_code}.`;
+  const pk=m.peak_month;
+  $('seasonSub').textContent=`${MON[pk-1]} runs ${Math.round((m.seasonal_index[pk]-1)*100)}% above an average month for ${m.name.toLowerCase()} (dashed line = average; red = 10%+ above)`;
+  const mxE=Math.max(ev.holt_winters_mape,ev.seasonal_naive_mape);
+  $('acc').innerHTML=[['Holt-Winters',ev.holt_winters_mape],['Same month last year',ev.seasonal_naive_mape]].map(([k,v])=>`<div class="bar"><span>${k}</span><span class="t"><i class="${k.startsWith(ev.selected_model.split(' ')[0])||(ev.selected_model==='Seasonal naive'&&k.startsWith('Same'))?'em':''}" style="width:${v/mxE*100}%"></i></span><span class="v">${v.toFixed(1)}%</span></div>`).join('');
+  $('accNote').textContent=`Chosen: ${ev.selected_model}. ${ev.holt_winters_mape>30?'Demand here follows outbreaks, so treat the forecast as a warning sign rather than a figure.':`Typical error on a monthly forecast is about ${Math.min(ev.holt_winters_mape,ev.seasonal_naive_mape).toFixed(1)}%.`}`;
+  $('regTitle').textContent=`Where ${m.name.toLowerCase()} is prescribed`;
+  const rmax=Math.max(...m.regions.map(r=>r.share_pct));
+  $('regions').innerHTML=m.regions.map((r,i)=>`<div class="bar"><span>${esc(r.region)}</span><span class="t"><i class="${i===0?'em':''}" style="width:${r.share_pct/rmax*100}%"></i></span><span class="v">${r.share_pct}%</span></div>`).join('');
+  drawMain();drawSeason();
+}
+$('risk').innerHTML=D.medicines.flatMap(m=>m.forecast.filter(p=>p.flags.length).map(p=>`<tr><td>${esc(m.name)}</td><td>${lab(p.month)}</td><td class="n">${fmt(p.forecast)}</td><td class="n">${fmt(p.lower)}–${fmt(p.upper)}</td><td>${p.flags.map(t=>`<span class="tag ${t==='Surge'?'s':''}">${esc(t)}</span>`).join('')}</td></tr>`)).join('');
+$('all').innerHTML=[...D.medicines].sort((a,b)=>b.items_last_12m-a.items_last_12m).map(m=>`<tr><td>${esc(m.name)}</td><td class="n">${fmt(m.items_last_12m)}</td><td class="n ${m.yoy_growth_pct>0?'up':'down'}">${m.yoy_growth_pct>0?'+':''}${m.yoy_growth_pct}%</td><td class="n">${gbp(m.cost_last_12m)}</td></tr>`).join('');
+$('foot').textContent=`Data to ${lab(D.last_month)}. Kushagra, MSc Data Science and AI, Sheffield Hallam University.`;
+render();
+const ro=new ResizeObserver(()=>{drawMain();drawSeason()});ro.observe($('main'));ro.observe($('season'));
+}
+</script>
