@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Forecasting NHS England prescription demand for six winter-sensitive medicines.">
+</head>
+<body>
+<title>Medicine Demand Forecast</title>
+<meta name="claude:search" content="A dashboard of monthly prescription demand in England for six winter-sensitive medicines, with five years of history, a six-month forecast with a likely range, and months flagged for high demand or surges. Pick a medicine to see its trend, seasonal pattern, forecast accuracy and regional split. A portfolio data analysis project in the style of a demand-planning report.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a demand-planning report for a supply team
+   IDEA a pharmacy label / dispensing box: flat colour blocks, bold product names, exact figures
+   PICTURE the selected medicine's 5-year monthly demand with the 6-month forecast and its range
+   COLOUR white, ink #0b1410, emerald #00a86b (actuals), pink #ffd6e0 block, crimson #c8102e flags
+   TYPE Schibsted Grotesk 800 for titles and figures, Schibsted Grotesk 400/500 for text
+   LAYOUT laptop: finding title, medicine picker, big chart left + seasonal/accuracy right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b1410,#e9f5ef);--mute:light-dark(#4d5c55,#9fb5aa);--line:light-dark(#dfe6e2,#1d3529);--em:light-dark(#00a86b,#2fd393);--emsoft:light-dark(#e3f6ee,#0b2a1d);--pink:light-dark(#ffd6e0,#3a1a24);--flag:light-dark(#c8102e,#ff6b7f);--fc:light-dark(#0b1410,#e9f5ef)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--emsoft)}
+h1{font-weight:800;font-size:clamp(30px,4.2vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;max-width:22ch}
+.lede{color:var(--mute);max-width:68ch;margin:0}
+.picker{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.picker button{font:inherit;font-weight:700;font-size:15px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);padding:10px 16px;min-height:44px;border-radius:999px;cursor:pointer}
+.picker button:hover{background:var(--pink)}
+.picker button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.picker button:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin-top:22px}
+.kpi{padding:14px 16px 14px 0}
+.kpi b{display:block;font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.kpi>span{font-size:14px;color:var(--mute)}
+.up{color:var(--flag)}.down{color:var(--em)}
+.grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:28px;margin-top:26px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel h2{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.2;margin:0 0 4px}
+.panel p.sub{margin:0 0 10px;color:var(--mute);font-size:14px}
+.fig{position:relative;min-height:380px}.fig.s{min-height:200px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Schibsted Grotesk",system-ui,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+.acc{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.bar .t{height:14px;background:var(--line);position:relative}
+.bar .t i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.bar .t i.em{background:var(--em)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:14px;color:var(--mute);margin:8px 0 0}
+.box{background:var(--pink);padding:18px 20px;margin-top:28px}
+.box h2{margin:0 0 10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+th{font-weight:700;font-size:14px}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:4px;background:var(--flag);color:#fff;margin:1px 4px 1px 0;white-space:nowrap}
+.tag.s{background:var(--ink);color:var(--bg)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:28px}
+.cols h3{font-size:17px;margin:0 0 6px}
+.cols p,.cols li{font-size:15px;color:var(--mute);margin:0 0 6px}
+.cols ul{padding-left:18px;margin:0}
+footer{font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+a{color:inherit}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.fig{min-height:300px}}
+</style>
+
+<section class="band top"><div class="wrap">
+  <h1 id="title">Winter pushes up demand for antibiotics and flu antivirals</h1>
+  <p class="lede">England's monthly GP prescription items for six medicines, October 2021 to September 2026, with a six-month demand forecast and stock-risk flags. Built from public NHS prescribing data.</p>
+  <div class="picker" id="picker" role="group" aria-label="Choose a medicine"></div>
+  <div class="kpis" id="kpis"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="grid">
+    <div class="panel">
+      <h2 id="chartTitle"></h2>
+      <p class="sub" id="chartSub"></p>
+      <div class="fig" id="main"></div>
+      <div class="legend"><span><i style="background:var(--em)"></i>Actual items</span><span><i style="background:var(--fc)"></i>Forecast</span><span><i style="background:var(--pink);height:10px"></i>Likely range (about 80%)</span><span><i style="background:var(--flag);height:8px;width:8px;border-radius:50%"></i>Flagged month</span></div>
+    </div>
+    <div class="panel">
+      <h2>Seasonal pattern</h2>
+      <p class="sub" id="seasonSub"></p>
+      <div class="fig s" id="season"></div>
+      <div class="acc">
+        <h2>Forecast accuracy</h2>
+        <p class="sub">Error on the last 12 months held back from training (MAPE, lower is better)</p>
+        <div id="acc"></div>
+        <p class="note" id="accNote"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>Months to plan stock for</h2>
+    <div class="scroll"><table><thead><tr><th>Medicine</th><th>Month</th><th style="text-align:right">Forecast items</th><th style="text-align:right">Likely range</th><th>Flag</th></tr></thead><tbody id="risk"></tbody></table></div>
+    <p class="note">High demand: forecast above the busiest 10% of months in the last three years. Surge: more than 15% up on the month before.</p>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <h2 id="regTitle">Where it is prescribed</h2>
+      <p class="sub">Share of items by NHS England region, last 12 months</p>
+      <div id="regions"></div>
+    </div>
+    <div class="panel">
+      <h2>All six at a glance</h2>
+      <p class="sub">Items in the last 12 months and change on the year before</p>
+      <div class="scroll"><table><thead><tr><th>Medicine</th><th style="text-align:right">Items</th><th style="text-align:right">Change</th><th style="text-align:right">Cost</th></tr></thead><tbody id="all"></tbody></table></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--emsoft)"><div class="wrap cols">
+  <div><h3>Method</h3><ul>
+    <li>Data checked for duplicates, gaps and invalid values; 60 complete months per medicine.</li>
+    <li>Seasonal index: each calendar month's average over the last three years divided by the overall average.</li>
+    <li>Two models compared on a 12-month hold-out: Holt-Winters exponential smoothing (damped trend, multiplicative seasonality) and a seasonal-naive baseline (same month last year). The more accurate one is refitted on all data.</li>
+    <li>Range: forecast plus or minus 1.28 standard deviations of past errors.</li></ul></div>
+  <div><h3>Reading it carefully</h3><ul>
+    <li>Items count prescriptions dispensed in the community in England, not packs held in stock or hospital use.</li>
+    <li>Oseltamivir (Tamiflu) depends on when flu outbreaks are declared, so its forecast error is high; treat it as a watch signal, not a quantity.</li>
+    <li>The December 2022 jump in amoxicillin coincided with that winter's Strep A outbreak; one-off events like this are not predictable from history alone.</li></ul></div>
+  <div><h3>Source</h3><p>OpenPrescribing.net, Bennett Institute for Applied Data Science, University of Oxford, using the NHS Business Services Authority English Prescribing Dataset. Python (pandas, statsmodels) for analysis; this page in HTML and SVG.</p><p>An independent portfolio project, not produced by or for the NHS.</p></div>
+</div></section>
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+
+<script>
+{
+const D={"medicines":[{"name":"Amoxicillin","bnf_code":"0501013B0","history":[763395,775222,791324,562243,498074,639434,575069,548134,533938,527410,419878,489472,733849,867541,1529041,1008875,810838,833443,601026,596451,510845,491980,476522,477069,699324,853645,985747,973735,833304,812862,724474,647617,530094,531243,387772,458167,677010,759563,960132,822090,658729,614173,534054,453440,404771,370700,321935,423863,605437,625443,852962,711204,590341,588991,488771,439259,407590,366655,305842,432505],"cost_last_12m":6988807,"cost_yoy_pct":-20.0,"items_last_12m":6415000,"yoy_growth_pct":-8.4,"seasonal_index":{"1":1.377,"2":1.143,"3":1.107,"4":0.959,"5":0.846,"6":0.737,"7":0.697,"8":0.558,"9":0.722,"10":1.088,"11":1.229,"12":1.537},"peak_month":12,"p90_last_36m":853304,"forecast":[{"month":"2026-10","forecast":628836,"lower":524008,"upper":733664,"flags":["Surge"]},{"month":"2026-11","forecast":697650,"lower":592822,"upper":802479,"flags":[]},{"month":"2026-12","forecast":919636,"lower":814807,"upper":1024464,"flags":["High demand","Surge"]},{"month":"2027-01","forecast":719564,"lower":614736,"upper":824392,"flags":[]},{"month":"2027-02","forecast":599982,"lower":495154,"upper":704810,"flags":[]},{"month":"2027-03","forecast":612405,"lower":507577,"upper":717234,"flags":[]}],"evaluation":{"medicine":"Amoxicillin","holt_winters_mape":7.82,"seasonal_naive_mape":8.24,"selected_model":"Holt-Winters"},"regions":[{"region":"Midlands","items":1225643,"share_pct":19.6},{"region":"London","items":1014574,"share_pct":16.2},{"region":"North East and Yorkshire","items":983787,"share_pct":15.7},{"region":"South East","items":923774,"share_pct":14.8},{"region":"North West","items":874775,"share_pct":14.0},{"region":"East of England","items":769115,"share_pct":12.3},{"region":"South West","items":463285,"share_pct":7.4}]},{"name":"Doxycycline","bnf_code":"0501030I0,0501030Z0","history":[305812,334325,358599,302002,252510,314054,297780,271477,264241,259978,236126,256499,332472,361283,613618,502217,364914,390924,314217,311315,281527,264253,281682,271669,345083,387048,444006,485533,399618,385962,385974,350500,300372,311541,252230,272926,369996,381317,470699,474601,358416,350673,327732,293604,272200,254474,231841,275742,358034,339386,444807,444325,348766,358454,326239,287830,281594,259870,229788,288978],"cost_last_12m":4913910,"cost_yoy_pct":-8.7,"items_last_12m":3968071,"yoy_growth_pct":-2.3,"seasonal_index":{"1":1.365,"2":1.075,"3":1.064,"4":1.01,"5":0.906,"6":0.83,"7":0.802,"8":0.694,"9":0.814,"10":1.043,"11":1.076,"12":1.321},"peak_month":1,"p90_last_36m":444566,"forecast":[{"month":"2026-10","forecast":358034,"lower":336969,"upper":379099,"flags":["Surge"]},{"month":"2026-11","forecast":339386,"lower":318321,"upper":360451,"flags":[]},{"month":"2026-12","forecast":444807,"lower":423742,"upper":465872,"flags":["High demand","Surge"]},{"month":"2027-01","forecast":444325,"lower":423260,"upper":465390,"flags":[]},{"month":"2027-02","forecast":348766,"lower":327701,"upper":369831,"flags":[]},{"month":"2027-03","forecast":358454,"lower":337389,"upper":379519,"flags":[]}],"evaluation":{"medicine":"Doxycycline","holt_winters_mape":4.25,"seasonal_naive_mape":3.88,"selected_model":"Seasonal naive"},"regions":[{"region":"Midlands","items":840193,"share_pct":21.6},{"region":"North East and Yorkshire","items":667634,"share_pct":17.2},{"region":"North West","items":564060,"share_pct":14.5},{"region":"South East","items":532080,"share_pct":13.7},{"region":"East of England","items":500181,"share_pct":12.9},{"region":"South West","items":433450,"share_pct":11.1},{"region":"London","items":351228,"share_pct":9.0}]},{"name":"Oseltamivir","bnf_code":"0503040B0","history":[70,83,211,83,44,169,265,156,59,42,39,85,341,995,9804,6175,808,352,202,90,52,37,27,44,122,102,1829,4967,3592,1619,906,346,119,153,55,163,356,997,8871,14323,4522,2242,1256,350,212,91,113,184,1128,3761,14247,10414,2442,756,723,310,108,79,192,918],"cost_last_12m":443266,"cost_yoy_pct":6.9,"items_last_12m":35078,"yoy_growth_pct":4.7,"seasonal_index":{"1":4.317,"2":1.534,"3":0.671,"4":0.419,"5":0.146,"6":0.064,"7":0.047,"8":0.052,"9":0.184,"10":0.233,"11":0.706,"12":3.626},"peak_month":1,"p90_last_36m":6919,"forecast":[{"month":"2026-10","forecast":1128,"lower":0,"upper":3980,"flags":["Surge"]},{"month":"2026-11","forecast":3761,"lower":909,"upper":6613,"flags":["Surge"]},{"month":"2026-12","forecast":14247,"lower":11395,"upper":17099,"flags":["High demand","Surge"]},{"month":"2027-01","forecast":10414,"lower":7562,"upper":13266,"flags":["High demand"]},{"month":"2027-02","forecast":2442,"lower":0,"upper":5294,"flags":[]},{"month":"2027-03","forecast":756,"lower":0,"upper":3608,"flags":[]}],"evaluation":{"medicine":"Oseltamivir","holt_winters_mape":78.46,"seasonal_naive_mape":68.18,"selected_model":"Seasonal naive"},"regions":[{"region":"North East and Yorkshire","items":8308,"share_pct":25.1},{"region":"North West","items":6732,"share_pct":20.3},{"region":"Midlands","items":5747,"share_pct":17.4},{"region":"South East","items":4939,"share_pct":14.9},{"region":"South West","items":3977,"share_pct":12.0},{"region":"London","items":2557,"share_pct":7.7},{"region":"East of England","items":833,"share_pct":2.5}]},{"name":"Paracetamol","bnf_code":"0407010H0","history":[1329017,1379126,1443926,1350212,1248130,1412911,1326765,1368738,1329893,1318175,1349974,1338736,1338291,1371338,1392074,1368053,1240271,1403633,1254622,1339800,1357392,1311985,1344811,1313475,1346446,1358314,1345883,1384879,1288504,1297413,1345675,1370092,1275070,1387615,1326063,1293968,1385529,1316653,1360396,1379962,1218183,1283956,1299127,1330920,1284208,1365943,1251065,1323161,1368069,1253154,1392046,1327550,1216122,1325157,1312170,1262872,1315296,1364820,1225420,1336213],"cost_last_12m":60008893,"cost_yoy_pct":-9.4,"items_last_12m":15698889,"yoy_growth_pct":-0.6,"seasonal_index":{"1":1.033,"2":0.94,"3":0.987,"4":0.999,"5":1.001,"6":0.978,"7":1.04,"8":0.96,"9":0.998,"10":1.035,"11":0.992,"12":1.035},"peak_month":7,"p90_last_36m":1382420,"forecast":[{"month":"2026-10","forecast":1368069,"lower":1321996,"upper":1414142,"flags":[]},{"month":"2026-11","forecast":1253154,"lower":1207081,"upper":1299227,"flags":[]},{"month":"2026-12","forecast":1392046,"lower":1345973,"upper":1438119,"flags":["High demand"]},{"month":"2027-01","forecast":1327550,"lower":1281477,"upper":1373623,"flags":[]},{"month":"2027-02","forecast":1216122,"lower":1170049,"upper":1262195,"flags":[]},{"month":"2027-03","forecast":1325157,"lower":1279084,"upper":1371230,"flags":[]}],"evaluation":{"medicine":"Paracetamol","holt_winters_mape":2.94,"seasonal_naive_mape":2.31,"selected_model":"Seasonal naive"},"regions":[{"region":"North East and Yorkshire","items":3541710,"share_pct":22.6},{"region":"Midlands","items":3429894,"share_pct":21.9},{"region":"North West","items":2230861,"share_pct":14.2},{"region":"South East","items":1827294,"share_pct":11.7},{"region":"South West","items":1821403,"share_pct":11.6},{"region":"London","items":1440722,"share_pct":9.2},{"region":"East of England","items":1391823,"share_pct":8.9}]},{"name":"Prednisolone","bnf_code":"0603020T0","history":[569137,594936,629209,540559,483215,566665,530788,530323,518720,507414,488321,511156,573947,603644,775189,657176,542298,597108,508142,529009,528116,488767,500151,495159,567089,604811,646008,644100,562944,558843,556520,545078,491556,521380,463068,478381,575917,572958,643661,619911,498523,505326,493077,479559,454447,456717,415649,468637,538442,503444,620853,573196,478966,504749,476730,450245,456501,449993,397677,468350],"cost_last_12m":13388954,"cost_yoy_pct":1.8,"items_last_12m":5919146,"yoy_growth_pct":-4.3,"seasonal_index":{"1":1.176,"2":0.986,"3":1.004,"4":0.977,"5":0.944,"6":0.898,"7":0.914,"8":0.817,"9":0.906,"10":1.077,"11":1.076,"12":1.223},"peak_month":12,"p90_last_36m":620382,"forecast":[{"month":"2026-10","forecast":515542,"lower":484336,"upper":546748,"flags":[]},{"month":"2026-11","forecast":526220,"lower":495015,"upper":557426,"flags":[]},{"month":"2026-12","forecast":604943,"lower":573737,"upper":636149,"flags":[]},{"month":"2027-01","forecast":553821,"lower":522615,"upper":585027,"flags":[]},{"month":"2027-02","forecast":468660,"lower":437454,"upper":499866,"flags":[]},{"month":"2027-03","forecast":498715,"lower":467509,"upper":529920,"flags":[]}],"evaluation":{"medicine":"Prednisolone","holt_winters_mape":3.32,"seasonal_naive_mape":4.44,"selected_model":"Holt-Winters"},"regions":[{"region":"Midlands","items":1189888,"share_pct":20.3},{"region":"North East and Yorkshire","items":1015991,"share_pct":17.4},{"region":"South East","items":874365,"share_pct":14.9},{"region":"North West","items":785235,"share_pct":13.4},{"region":"East of England","items":765384,"share_pct":13.1},{"region":"South West","items":646990,"share_pct":11.0},{"region":"London","items":577473,"share_pct":9.9}]},{"name":"Salbutamol","bnf_code":"0301011R0","history":[1813799,1877635,1983947,1786679,1620029,1855982,1714468,1794024,1788585,1772287,1709051,1757240,1791646,1852617,2044686,1886827,1671848,1850753,1624641,1734367,1833173,1680927,1655107,1679207,1776672,1847439,1859158,1863167,1691785,1706126,1730167,1756957,1635789,1733197,1581953,1619305,1756358,1695337,1746789,1708588,1449786,1505554,1468124,1484050,1405802,1431973,1266700,1388338,1417658,1296261,1473944,1369992,1199836,1276981,1215248,1158932,1197098,1206869,1036953,1171540],"cost_last_12m":45525204,"cost_yoy_pct":-14.5,"items_last_12m":15021312,"yoy_growth_pct":-17.9,"seasonal_index":{"1":1.096,"2":0.962,"3":0.995,"4":0.978,"5":0.975,"6":0.94,"7":0.969,"8":0.861,"9":0.926,"10":1.098,"11":1.073,"12":1.126},"peak_month":12,"p90_last_36m":1766814,"forecast":[{"month":"2026-10","forecast":1170847,"lower":1104626,"upper":1237067,"flags":[]},{"month":"2026-11","forecast":1169141,"lower":1102920,"upper":1235361,"flags":[]},{"month":"2026-12","forecast":1231807,"lower":1165587,"upper":1298028,"flags":[]},{"month":"2027-01","forecast":1158014,"lower":1091794,"upper":1224235,"flags":[]},{"month":"2027-02","forecast":1022274,"lower":956053,"upper":1088495,"flags":[]},{"month":"2027-03","forecast":1092719,"lower":1026498,"upper":1158939,"flags":[]}],"evaluation":{"medicine":"Salbutamol","holt_winters_mape":4.62,"seasonal_naive_mape":21.85,"selected_model":"Holt-Winters"},"regions":[{"region":"Midlands","items":3143667,"share_pct":21.0},{"region":"North East and Yorkshire","items":2766781,"share_pct":18.5},{"region":"North West","items":2594319,"share_pct":17.3},{"region":"South East","items":1984369,"share_pct":13.2},{"region":"East of England","items":1588328,"share_pct":10.6},{"region":"London","items":1574074,"share_pct":10.5},{"region":"South West","items":1340364,"share_pct":8.9}]}],"source":"OpenPrescribing.net (NHSBSA English Prescribing Dataset)","first_month":"2021-10","last_month":"2026-09"};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmt=n=>Math.round(n).toLocaleString('en-GB');
+const short=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+'m':n>=1e3?Math.round(n/1e3)+'k':String(Math.round(n));
+const gbp=n=>'£'+(n>=1e6?(n/1e6).toFixed(1)+'m':Math.round(n/1e3)+'k');
+const lab=ym=>{const [y,m]=ym.split('-');return MON[+m-1]+' '+y};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const start=D.first_month.split('-').map(Number);
+const months=n=>Array.from({length:n},(_,i)=>{const t=start[0]*12+start[1]-1+i;return Math.floor(t/12)+'-'+String(t%12+1).padStart(2,'0')});
+let cur=D.medicines.find(m=>m.name==='Amoxicillin')||D.medicines[0];
+const $=id=>document.getElementById(id);
+
+$('picker').innerHTML=D.medicines.map(m=>`<button type="button" data-m="${esc(m.name)}">${esc(m.name)}</button>`).join('');
+$('picker').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=D.medicines.find(m=>m.name===b.dataset.m);render()});
+
+function drawMain(){
+  const s=$('main'),W=s.clientWidth,H=s.clientHeight,m=cur;
+  const hm=months(m.history.length),f=m.forecast;
+  const L=W<520?44:56,R=W<520?14:24,T=24,B=30;
+  const n=hm.length+f.length;
+  const maxV=Math.max(...m.history,...f.map(x=>x.upper))*1.08;
+  const x=i=>L+(W-L-R)*i/(n-1),y=v=>T+(H-T-B)*(1-v/maxV);
+  const step=maxV/4,mag=10**Math.floor(Math.log10(step)),tick=Math.ceil(step/mag)*mag;
+  let g='';
+  for(let v=0;v<=maxV;v+=tick)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${short(v)}</text>`;
+  hm.forEach((ym,i)=>{if(ym.endsWith('-01')&&(W>=520||+ym.slice(0,4)%2===0))g+=`<line x1="${x(i)}" x2="${x(i)}" y1="${H-B}" y2="${H-B+5}" stroke="var(--mute)"/><text x="${x(i)}" y="${H-8}" text-anchor="middle">${ym.slice(0,4)}</text>`});
+  const i0=hm.length-1;
+  const band=[`${x(i0)},${y(m.history[i0])}`,...f.map((p,k)=>`${x(i0+1+k)},${y(p.upper)}`),...f.map((p,k)=>`${x(i0+1+k)},${y(p.lower)}`).reverse()].join(' ');
+  g+=`<rect x="${x(i0)}" y="${T}" width="${W-R-x(i0)}" height="${H-T-B}" fill="var(--emsoft)"/>`;
+  g+=`<text x="${W-R-4}" y="${T+14}" text-anchor="end">${W<520?'Fcst':'Forecast'}</text>`;
+  g+=`<polygon points="${band}" fill="var(--pink)"/>`;
+  g+=`<polyline points="${m.history.map((v,i)=>x(i)+','+y(v)).join(' ')}" fill="none" stroke="var(--em)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  g+=`<polyline points="${[[i0,m.history[i0]],...f.map((p,k)=>[i0+1+k,p.forecast])].map(([i,v])=>x(i)+','+y(v)).join(' ')}" fill="none" stroke="var(--fc)" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+  f.forEach((p,k)=>{if(p.flags.length)g+=`<circle cx="${x(i0+1+k)}" cy="${y(p.forecast)}" r="5" fill="var(--flag)" stroke="var(--bg)" stroke-width="2"/>`});
+  const iMax=m.history.indexOf(Math.max(...m.history));
+  const ax=x(iMax),ay=y(m.history[iMax]),right=ax<W*0.6;
+  g+=`<text x="${ax+(right?10:-10)}" y="${Math.max(T+12,ay)}" text-anchor="${right?'start':'end'}" style="fill:var(--ink)">Peak ${fmt(m.history[iMax])}, ${lab(hm[iMax])}</text>`;
+  s.innerHTML=`<svg role="img" aria-label="Monthly items for ${esc(m.name)} with forecast">${g}</svg>`;
+}
+function drawSeason(){
+  const s=$('season'),W=s.clientWidth,H=s.clientHeight,idx=cur.seasonal_index;
+  const vals=MON.map((_,i)=>idx[i+1]||0),mx=Math.max(...vals,1.2),B=22,T=8;
+  const bw=(W-8)/12,y=v=>T+(H-T-B)*(1-v/mx);
+  let g=`<line x1="0" x2="${W}" y1="${y(1)}" y2="${y(1)}" stroke="var(--mute)" stroke-dasharray="3 3"/>`;
+  vals.forEach((v,i)=>{const hot=v>=1.1;g+=`<rect x="${4+i*bw+2}" y="${y(v)}" width="${bw-4}" height="${H-B-y(v)}" fill="${hot?'var(--flag)':'var(--em)'}"/><text x="${4+i*bw+bw/2}" y="${H-6}" text-anchor="middle">${W<360?MON[i][0]:MON[i]}</text>`});
+  s.innerHTML=`<svg role="img" aria-label="Seasonal index by month">${g}</svg>`;
+}
+function render(){
+  const m=cur,f=m.forecast,ev=m.evaluation;
+  document.querySelectorAll('#picker button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m.name));
+  const peak=f.reduce((a,b)=>b.forecast>a.forecast?b:a);
+  const flagged=f.filter(p=>p.flags.length).length;
+  $('kpis').innerHTML=[
+    [fmt(m.items_last_12m),'items, last 12 months'],
+    [`<span class="${m.yoy_growth_pct>0?'up':'down'}">${m.yoy_growth_pct>0?'+':''}${m.yoy_growth_pct}%</span>`,'change on the year before'],
+    [gbp(m.cost_last_12m),'NHS cost, last 12 months'],
+    [fmt(peak.forecast),'forecast peak, '+lab(peak.month)],
+    [String(flagged),flagged===1?'month flagged ahead':'months flagged ahead']
+  ].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${esc(s)}</span></div>`).join('');
+  $('chartTitle').textContent=`${m.name}: forecast to reach ${fmt(peak.forecast)} items in ${lab(peak.month)}`;
+  $('chartSub').textContent=`Monthly prescription items in England, ${lab(D.first_month)} to ${lab(D.last_month)}, then forecast to ${lab(f[f.length-1].month)} (${ev.selected_model}). BNF ${m.bnf_code}.`;
+  const pk=m.peak_month;
+  $('seasonSub').textContent=`${MON[pk-1]} runs ${Math.round((m.seasonal_index[pk]-1)*100)}% above an average month for ${m.name.toLowerCase()} (dashed line = average; red = 10%+ above)`;
+  const mxE=Math.max(ev.holt_winters_mape,ev.seasonal_naive_mape);
+  $('acc').innerHTML=[['Holt-Winters',ev.holt_winters_mape],['Same month last year',ev.seasonal_naive_mape]].map(([k,v])=>`<div class="bar"><span>${k}</span><span class="t"><i class="${k.startsWith(ev.selected_model.split(' ')[0])||(ev.selected_model==='Seasonal naive'&&k.startsWith('Same'))?'em':''}" style="width:${v/mxE*100}%"></i></span><span class="v">${v.toFixed(1)}%</span></div>`).join('');
+  $('accNote').textContent=`Chosen: ${ev.selected_model}. ${ev.holt_winters_mape>30?'Demand here follows outbreaks, so treat the forecast as a warning sign rather than a figure.':`Typical error on a monthly forecast is about ${Math.min(ev.holt_winters_mape,ev.seasonal_naive_mape).toFixed(1)}%.`}`;
+  $('regTitle').textContent=`Where ${m.name.toLowerCase()} is prescribed`;
+  const rmax=Math.max(...m.regions.map(r=>r.share_pct));
+  $('regions').innerHTML=m.regions.map((r,i)=>`<div class="bar"><span>${esc(r.region)}</span><span class="t"><i class="${i===0?'em':''}" style="width:${r.share_pct/rmax*100}%"></i></span><span class="v">${r.share_pct}%</span></div>`).join('');
+  drawMain();drawSeason();
+}
+$('risk').innerHTML=D.medicines.flatMap(m=>m.forecast.filter(p=>p.flags.length).map(p=>`<tr><td>${esc(m.name)}</td><td>${lab(p.month)}</td><td class="n">${fmt(p.forecast)}</td><td class="n">${fmt(p.lower)}–${fmt(p.upper)}</td><td>${p.flags.map(t=>`<span class="tag ${t==='Surge'?'s':''}">${esc(t)}</span>`).join('')}</td></tr>`)).join('');
+$('all').innerHTML=[...D.medicines].sort((a,b)=>b.items_last_12m-a.items_last_12m).map(m=>`<tr><td>${esc(m.name)}</td><td class="n">${fmt(m.items_last_12m)}</td><td class="n ${m.yoy_growth_pct>0?'up':'down'}">${m.yoy_growth_pct>0?'+':''}${m.yoy_growth_pct}%</td><td class="n">${gbp(m.cost_last_12m)}</td></tr>`).join('');
+$('foot').textContent=`Data to ${lab(D.last_month)}. Kushagra, MSc Data Science and AI, Sheffield Hallam University.`;
+render();
+const ro=new ResizeObserver(()=>{drawMain();drawSeason()});ro.observe($('main'));ro.observe($('season'));
+}
+</script>
+
+</body>
+</html>
