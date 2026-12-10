@@ -1,0 +1,43 @@
+medicine,region,items_last_12m
+Amoxicillin,Midlands,1225643
+Amoxicillin,London,1014574
+Amoxicillin,North East and Yorkshire,983787
+Amoxicillin,South East,923774
+Amoxicillin,North West,874775
+Amoxicillin,East of England,769115
+Amoxicillin,South West,463285
+Doxycycline,Midlands,840193
+Doxycycline,North East and Yorkshire,667634
+Doxycycline,North West,564060
+Doxycycline,South East,532080
+Doxycycline,East of England,500181
+Doxycycline,South West,433450
+Doxycycline,London,351228
+Salbutamol,London,1574074
+Salbutamol,South West,1340364
+Salbutamol,South East,1984369
+Salbutamol,Midlands,3143667
+Salbutamol,East of England,1588328
+Salbutamol,North West,2594319
+Salbutamol,North East and Yorkshire,2766781
+Prednisolone,London,577473
+Prednisolone,South West,646990
+Prednisolone,South East,874365
+Prednisolone,Midlands,1189888
+Prednisolone,East of England,765384
+Prednisolone,North West,785235
+Prednisolone,North East and Yorkshire,1015991
+Paracetamol,London,1440722
+Paracetamol,South West,1821403
+Paracetamol,South East,1827294
+Paracetamol,Midlands,3429894
+Paracetamol,East of England,1391823
+Paracetamol,North West,2230861
+Paracetamol,North East and Yorkshire,3541710
+Oseltamivir,London,2557
+Oseltamivir,South West,3977
+Oseltamivir,South East,4939
+Oseltamivir,Midlands,5747
+Oseltamivir,East of England,833
+Oseltamivir,North West,6732
+Oseltamivir,North East and Yorkshire,8308

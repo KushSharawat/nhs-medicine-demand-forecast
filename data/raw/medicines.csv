@@ -1,0 +1,7 @@
+medicine,bnf_code,bnf_name,cost_last_12m_gbp,cost_prior_12m_gbp
+Amoxicillin,0501013B0,Amoxicillin,6988807,8737949
+Doxycycline,"0501030I0,0501030Z0",Doxycycline hyclate + monohydrate,4913910,5384162
+Salbutamol,0301011R0,Salbutamol,45525204,53236894
+Prednisolone,0603020T0,Prednisolone,13388954,13156920
+Paracetamol,0407010H0,Paracetamol,60008893,66213111
+Oseltamivir,0503040B0,Oseltamivir phosphate,443266,414590
